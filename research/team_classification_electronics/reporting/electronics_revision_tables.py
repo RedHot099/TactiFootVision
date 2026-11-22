@@ -127,45 +127,51 @@ def flow() -> str:
 
 
 def results() -> str:
-    summary = pd.read_csv(CACHE / "summary.csv").set_index(["split", "config", "unit"])
-    match = pd.read_csv(CACHE / "per_match.csv").set_index(["split", "game", "config", "unit"])
+    summary = pd.read_csv(CACHE / "summary.csv").set_index(["split", "config", "unit"])["mean"]
+    match = pd.read_csv(CACHE / "per_match.csv").set_index(["split", "game", "config", "unit"])["mean"]
+    columns = [(split, game) for split, games in MATCHES.items() for game in (*games, "All")]
+    values = {}
+    for _, configs in RESULT_ROWS:
+        for config, _ in configs:
+            for split, game in columns:
+                if split == "test" and config not in FROZEN:
+                    continue
+                key = (split, config, "crop") if game == "All" else (split, game, config, "crop")
+                values[(config, split, game)] = round((summary if game == "All" else match)[key], 3)
+    best = {column: max(v for (_, *c), v in values.items() if tuple(c) == column) for column in columns}
     lines = []
     for group, configs in RESULT_ROWS:
         if lines:
-            lines.append(r"\addlinespace")
-        lines.append(rf"\multicolumn{{9}}{{@{{}}l}}{{\textbf{{{group}}}}} \\")
+            lines.append(r"\addlinespace[3pt]")
+        lines.append(rf"\multicolumn{{9}}{{@{{}}l}}{{\textit{{{group}}}}} \\")
         for config, label in configs:
-            cells = [label]
-            for split, games in MATCHES.items():
-                if split == "test" and config not in FROZEN:
-                    cells += ["--"] * 4
-                    continue
-                cells += [f"{match.loc[(split, g, config, 'crop'), 'mean']:.3f}" for g in games]
-                total = summary.loc[(split, config, "crop")]
-                cells.append(f"{total['mean']:.3f} ({total['sd']:.3f})")
-            lines.append(row(cells))
+            cells = []
+            for split, game in columns:
+                value = values.get((config, split, game))
+                text = "" if value is None else f"{value:.3f}"
+                cells.append(rf"\textbf{{{text}}}" if value is not None and value == best[(split, game)] else text)
+            lines.append(row([rf"\quad {label}", *cells]))
     return "\n".join(lines)
 
 
 def aggregation() -> str:
     summary = pd.read_csv(CACHE / "summary.csv").set_index(["split", "config", "unit"])["mean"]
-    tests = pd.read_csv(CACHE / "paired_tests.csv")
-    extra = pd.read_csv(CACHE / "paired_descriptive.csv")
-    both = pd.concat([tests, extra], ignore_index=True)
+    both = pd.concat([pd.read_csv(CACHE / "paired_tests.csv"), pd.read_csv(CACHE / "paired_descriptive.csv")], ignore_index=True)
     lines = []
     for split, title in (("train", "Development, 1{,}224 tracks"), ("test", "Held-out, 1{,}038 tracks")):
         if lines:
-            lines.append(r"\addlinespace")
-        lines.append(rf"\multicolumn{{5}}{{@{{}}l}}{{\textbf{{{title}}}}} \\")
+            lines.append(r"\addlinespace[3pt]")
+        lines.append(rf"\multicolumn{{5}}{{@{{}}l}}{{\textit{{{title}}}}} \\")
         for config, label in TRACK_ROWS:
-            cells = [label] + [f"{summary[(split, config, unit)]:.3f}" for unit in ("track_crop", "vote", "mean")]
+            scores = [round(summary[(split, config, unit)], 3) for unit in ("track_crop", "vote", "mean")]
+            cells = [rf"\textbf{{{v:.3f}}}" if v == max(scores) else f"{v:.3f}" for v in scores]
             diff = both[
                 both.split.eq(split) & both.a.eq(config) & both.a_unit.eq("mean") & both.b.eq(config) & both.b_unit.eq("vote")
             ].iloc[0]
-            cells.append(
-                f"{signed(diff['diff'] * 100)} [{signed(diff.ci_low * 100)}, {signed(diff.ci_high * 100)}]"
-            )
-            lines.append(row(cells))
+            text = f"{signed(diff['diff'] * 100)} [{signed(diff.ci_low * 100)}, {signed(diff.ci_high * 100)}]"
+            excludes_zero = diff.ci_low > 0 or diff.ci_high < 0
+            cells.append(rf"\textbf{{\boldmath {text}}}" if excludes_zero else text)
+            lines.append(row([rf"\quad {label}", *cells]))
     return "\n".join(lines)
 
 
@@ -176,17 +182,17 @@ def paired() -> str:
         games = MATCHES[split]
         if lines:
             lines.append(r"\midrule")
-        lines.append(row([rf"\textbf{{{title}}}", *(f"\\textbf{{{g}}}" for g in games), r"\textbf{All [95\% CI]}", r"\textbf{$p$}"]))
-        lines.append(r"\midrule")
+        lines.append(row([rf"\textit{{{title}}}", *(rf"\textit{{{g}}}" for g in games), "", ""]))
         for _, test in tests[tests.split.eq(split)].iterrows():
-            cells = [PAIRS[test["id"]]]
             digits = 2 if test["id"] == "D1" else 1
-            cells += [signed(test[f"diff_match_{g}"] * 100, digits) for g in games]
-            cells.append(
+            overall = (
                 f"{signed(test['diff'] * 100, digits)} "
                 f"[{signed(test.ci_low * 100, digits)}, {signed(test.ci_high * 100, digits)}]"
             )
-            cells.append(p_value(test.p_holm))
+            p = p_value(test.p_holm)
+            if test.p_holm < 0.05:
+                overall, p = rf"\textbf{{\boldmath {overall}}}", rf"\textbf{{\boldmath {p}}}"
+            cells = [rf"\quad {PAIRS[test['id']]}", *(signed(test[f"diff_match_{g}"] * 100, digits) for g in games), overall, p]
             lines.append(row(cells))
     return "\n".join(lines)
 
