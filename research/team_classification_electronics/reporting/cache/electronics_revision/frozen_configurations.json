@@ -1,0 +1,56 @@
+{
+  "frozen_on": "2026-11-22",
+  "statement": "Fixed before any team-assignment score was computed on the test matches in this study. Nothing below is changed after the test scores are read. A search of the team-classification result folders and of the 2025-2026 agent session logs on the lab machine found no earlier team-assignment score on these matches.",
+  "split": {
+    "name": "SoccerNet-Tracking test",
+    "game_ids": [7, 8, 11],
+    "clips": "SNMOT-116..150 and SNMOT-187..200 (49 clips)"
+  },
+  "pipeline": {
+    "source": "commit 7c8e340, legacy team-classification script and embedders, copied unchanged to legacy/",
+    "environment": "uv.lock of commits 8967f34 and 7c8e340",
+    "sampling": "frames 1, 6, ..., 746 of 750",
+    "labels": "gameinfo.ini; players and goalkeepers with a team; referees, ball and other roles dropped",
+    "histogram": "32 bins per channel, each channel L1-normalized, weight 1.0, appended after the embedding",
+    "sam2_correction": "normalize_coords=True, because the boxes are in pixels; everything else is unchanged",
+    "seed": 0,
+    "seed_sensitivity": [0, 1, 2, 3, 4]
+  },
+  "configurations": {
+    "baseline": "CLIP + RGB histogram, r=0.2, k-means (n_init=10)",
+    "siglip_rgb": "SigLIP + RGB histogram, r=0.2, k-means",
+    "resnet_rgb": "ResNet-18 + RGB histogram, r=0.2, k-means",
+    "hist_rgb": "RGB histogram alone, r=0.2, k-means",
+    "std_hist_rgb": "RGB histogram alone, z-scored per clip, r=0.2, k-means",
+    "std_baseline": "L2-normalized CLIP + RGB histogram, z-scored per clip, r=0.2, k-means",
+    "std_siglip_rgb": "L2-normalized SigLIP + RGB histogram, z-scored per clip, r=0.2, k-means",
+    "crop_1.0": "CLIP + RGB histogram, full box, k-means",
+    "sam2": "CLIP + RGB histogram on SAM2.1 Hiera small masks with corrected prompts, k-means",
+    "umap28": "baseline features, UMAP refit per clip (d=28, 15 neighbours, min_dist=0.1, Euclidean), k-means",
+    "gmm": "baseline features, L2-normalized per crop, z-scored per clip, diagonal GMM (n_init=5)",
+    "gae_gmm": "baseline features, L2-normalized per crop, GAE (k=20, 64, 32, 30 epochs), z-scored, the same diagonal GMM"
+  },
+  "units": {
+    "crop": "each crop counts once",
+    "track_crop": "crop predictions, each track weighted equally, label swap chosen at that weighting",
+    "vote": "majority of the crop predictions in a track; a tie takes the cluster of the earliest crop; each track counts once",
+    "mean": "clustering of the per-track mean of the features that are clustered at crop level; each track counts once; k-means configurations only"
+  },
+  "statistics": {
+    "difference": "a minus b, paired per clip, unweighted mean over clips",
+    "interval": "bootstrap of clips within match, 10000 resamples, percentile 95%, seed 0",
+    "test": "two-sided Wilcoxon signed-rank test",
+    "multiplicity": "Holm over the nine held-out comparisons below, as a family separate from the development comparisons"
+  },
+  "comparisons": [
+    {"id": "H1", "a": "siglip_rgb", "b": "std_hist_rgb", "unit": "crop"},
+    {"id": "H2", "a": "siglip_rgb", "b": "hist_rgb", "unit": "crop"},
+    {"id": "H3", "a": "siglip_rgb", "b": "baseline", "unit": "crop"},
+    {"id": "H4", "a": "baseline", "b": "crop_1.0", "unit": "crop"},
+    {"id": "H5", "a": "baseline", "b": "sam2", "unit": "crop"},
+    {"id": "H6", "a": "umap28", "b": "baseline", "unit": "crop"},
+    {"id": "H7", "a": "gae_gmm", "b": "gmm", "unit": "crop"},
+    {"id": "H8", "a": "baseline", "a_unit": "mean", "b": "baseline", "b_unit": "vote"},
+    {"id": "H9", "a": "siglip_rgb", "b": "std_hist_rgb", "unit": "mean"}
+  ]
+}

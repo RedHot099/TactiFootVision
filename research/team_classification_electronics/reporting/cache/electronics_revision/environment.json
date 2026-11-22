@@ -1,0 +1,27 @@
+{
+ "commit": "2997d5967aa3f79a45009f3360d1fb676469f453",
+ "python": "3.12.12",
+ "packages": {
+  "numpy": "2.1.1",
+  "scipy": "1.16.2",
+  "scikit-learn": "1.5.2",
+  "pandas": "2.3.3",
+  "torch": "2.6.0",
+  "torchvision": "0.21.0",
+  "transformers": "4.57.0",
+  "opencv-python": "4.12.0.88",
+  "umap-learn": "0.5.7",
+  "numba": "0.62.1",
+  "pynndescent": "0.5.13",
+  "pillow": "13.0.0",
+  "hydra-core": "1.3.8"
+ },
+ "gpu": "NVIDIA GeForce RTX 4070 Ti SUPER",
+ "cpu": "AMD Ryzen 7 7700 8-Core Processor",
+ "models": {
+  "clip": null,
+  "siglip": null,
+  "resnet18": "torchvision ResNet18_Weights.DEFAULT (IMAGENET1K_V1)",
+  "sam2": "sam2.1_hiera_small.pt"
+ }
+}
