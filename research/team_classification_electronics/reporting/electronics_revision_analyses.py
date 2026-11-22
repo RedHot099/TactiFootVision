@@ -119,6 +119,9 @@ def held_out_plan() -> list[tuple]:
 
 def main() -> None:
     table = pd.read_csv(CACHE / "per_clip.csv")
+    extra = CACHE / "per_clip_extra.csv"  # backbone x colour grid, job 1122-225748-031d0e9
+    if extra.exists():
+        table = pd.concat([table, pd.read_csv(extra)], ignore_index=True)
     first = table[table.seed.eq(0)]
     if first.duplicated(["split", "clip", "config", "unit"]).any():
         raise ValueError("duplicate rows")

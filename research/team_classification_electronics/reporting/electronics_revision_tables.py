@@ -19,10 +19,14 @@ MATCHES = {"train": (4, 6, 9), "test": (7, 8, 11)}
 RESULT_ROWS = [
     ("Features", [
         ("baseline", "CLIP + RGB (baseline)"),
-        ("clip_only", "CLIP only"),
         ("baseline_hue", "CLIP + hue"),
+        ("clip_only", "CLIP only"),
         ("siglip_rgb", "SigLIP + RGB"),
+        ("siglip_hue", "SigLIP + hue"),
+        ("siglip_only", "SigLIP only"),
         ("resnet_rgb", "ResNet-18 + RGB"),
+        ("resnet_hue", "ResNet-18 + hue"),
+        ("resnet_only", "ResNet-18 only"),
         ("hist_rgb", "RGB histogram only"),
         ("hist_hue", "Hue histogram only"),
     ]),
