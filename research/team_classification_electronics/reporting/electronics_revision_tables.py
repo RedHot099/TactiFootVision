@@ -63,7 +63,7 @@ PAIRS = {
     "D9": "GAE + GMM vs. GMM",
     "D10": "$r=0.2$ vs. full box",
     "D11": "$r=0.2$ vs. SAM2",
-    "D12": "SigLIP vs. std. RGB hist., track",
+    "D12": "SigLIP vs. std. RGB hist., track mean",
     "H1": "SigLIP vs. std. RGB hist.",
     "H2": "SigLIP vs. RGB hist.",
     "H3": "SigLIP vs. CLIP",
@@ -72,7 +72,7 @@ PAIRS = {
     "H6": "UMAP vs. no reduction",
     "H7": "GAE + GMM vs. GMM",
     "H8": "Track mean vs. vote (CLIP)",
-    "H9": "SigLIP vs. std. RGB hist., track",
+    "H9": "SigLIP vs. std. RGB hist., track mean",
 }
 # Configurations frozen for the held-out matches; nothing else of that split is reported.
 FROZEN = set(json.loads((CACHE / "frozen_configurations.json").read_text())["configurations"])
@@ -110,7 +110,7 @@ def flow() -> str:
         ("sampled_frames", "Sampled frames"),
         ("excluded", "Referee, ball, other boxes"),
         ("sampled_team", "Team boxes"),
-        ("too_small_at_0.2", "Dropped, side $<4$ px"),
+        ("too_small_at_0.2", "Dropped, crop side $<4$ px"),
         ("crops_0.2", "Crops at $r=0.2$"),
         ("full_box_fallback_at_0.2", "\\quad using the full box"),
         ("goalkeeper_crops_0.2", "\\quad of goalkeepers"),
