@@ -149,6 +149,11 @@ def unit_scores(data: dict, pred, pooled=None) -> dict[str, dict]:
 
 def january_cmeans(x, max_iter: int):
     """Fuzzy c-means of the January script (m=2, tolerance 1e-4, seed 0)."""
+    return january_memberships(x, max_iter).argmax(0)
+
+
+def january_memberships(x, max_iter: int):
+    """Memberships (2 x crops) of january_cmeans."""
     data = np.asarray(x, dtype=float)
     u = np.random.default_rng(0).random((2, len(data)))
     u /= u.sum(0, keepdims=True)
@@ -161,7 +166,7 @@ def january_cmeans(x, max_iter: int):
         u = inverse / inverse.sum(0, keepdims=True)
         if np.linalg.norm(u - previous) < 1e-4:
             break
-    return u.argmax(0)
+    return u
 
 
 def common_crops(a: dict, b: dict):
