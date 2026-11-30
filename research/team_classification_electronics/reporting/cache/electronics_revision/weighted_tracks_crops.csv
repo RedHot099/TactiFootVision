@@ -1,0 +1,571 @@
+game,clip,method,group,crops,wrong
+4,SNMOT-060,fcm,U<0.5,0,0
+4,SNMOT-060,fcm,0.5<=U<0.9,0,0
+4,SNMOT-060,fcm,U>=0.9,2266,121
+4,SNMOT-060,fcm,highest 10% U of clip,227,56
+4,SNMOT-060,fcm,all,2266,121
+4,SNMOT-060,gmm,U<0.5,2266,94
+4,SNMOT-060,gmm,0.5<=U<0.9,0,0
+4,SNMOT-060,gmm,U>=0.9,0,0
+4,SNMOT-060,gmm,highest 10% U of clip,2266,94
+4,SNMOT-060,gmm,all,2266,94
+4,SNMOT-061,fcm,U<0.5,0,0
+4,SNMOT-061,fcm,0.5<=U<0.9,0,0
+4,SNMOT-061,fcm,U>=0.9,1888,151
+4,SNMOT-061,fcm,highest 10% U of clip,189,85
+4,SNMOT-061,fcm,all,1888,151
+4,SNMOT-061,gmm,U<0.5,1888,84
+4,SNMOT-061,gmm,0.5<=U<0.9,0,0
+4,SNMOT-061,gmm,U>=0.9,0,0
+4,SNMOT-061,gmm,highest 10% U of clip,1888,84
+4,SNMOT-061,gmm,all,1888,84
+4,SNMOT-062,fcm,U<0.5,0,0
+4,SNMOT-062,fcm,0.5<=U<0.9,0,0
+4,SNMOT-062,fcm,U>=0.9,2314,134
+4,SNMOT-062,fcm,highest 10% U of clip,232,63
+4,SNMOT-062,fcm,all,2314,134
+4,SNMOT-062,gmm,U<0.5,2314,87
+4,SNMOT-062,gmm,0.5<=U<0.9,0,0
+4,SNMOT-062,gmm,U>=0.9,0,0
+4,SNMOT-062,gmm,highest 10% U of clip,2314,87
+4,SNMOT-062,gmm,all,2314,87
+4,SNMOT-063,fcm,U<0.5,0,0
+4,SNMOT-063,fcm,0.5<=U<0.9,0,0
+4,SNMOT-063,fcm,U>=0.9,2038,305
+4,SNMOT-063,fcm,highest 10% U of clip,204,83
+4,SNMOT-063,fcm,all,2038,305
+4,SNMOT-063,gmm,U<0.5,2038,149
+4,SNMOT-063,gmm,0.5<=U<0.9,0,0
+4,SNMOT-063,gmm,U>=0.9,0,0
+4,SNMOT-063,gmm,highest 10% U of clip,2038,149
+4,SNMOT-063,gmm,all,2038,149
+4,SNMOT-064,fcm,U<0.5,0,0
+4,SNMOT-064,fcm,0.5<=U<0.9,0,0
+4,SNMOT-064,fcm,U>=0.9,2758,955
+4,SNMOT-064,fcm,highest 10% U of clip,276,139
+4,SNMOT-064,fcm,all,2758,955
+4,SNMOT-064,gmm,U<0.5,2757,269
+4,SNMOT-064,gmm,0.5<=U<0.9,1,0
+4,SNMOT-064,gmm,U>=0.9,0,0
+4,SNMOT-064,gmm,highest 10% U of clip,2758,269
+4,SNMOT-064,gmm,all,2758,269
+4,SNMOT-065,fcm,U<0.5,0,0
+4,SNMOT-065,fcm,0.5<=U<0.9,0,0
+4,SNMOT-065,fcm,U>=0.9,2286,193
+4,SNMOT-065,fcm,highest 10% U of clip,229,85
+4,SNMOT-065,fcm,all,2286,193
+4,SNMOT-065,gmm,U<0.5,2286,239
+4,SNMOT-065,gmm,0.5<=U<0.9,0,0
+4,SNMOT-065,gmm,U>=0.9,0,0
+4,SNMOT-065,gmm,highest 10% U of clip,2286,239
+4,SNMOT-065,gmm,all,2286,239
+4,SNMOT-066,fcm,U<0.5,0,0
+4,SNMOT-066,fcm,0.5<=U<0.9,0,0
+4,SNMOT-066,fcm,U>=0.9,2731,388
+4,SNMOT-066,fcm,highest 10% U of clip,274,125
+4,SNMOT-066,fcm,all,2731,388
+4,SNMOT-066,gmm,U<0.5,2731,217
+4,SNMOT-066,gmm,0.5<=U<0.9,0,0
+4,SNMOT-066,gmm,U>=0.9,0,0
+4,SNMOT-066,gmm,highest 10% U of clip,2731,217
+4,SNMOT-066,gmm,all,2731,217
+4,SNMOT-067,fcm,U<0.5,0,0
+4,SNMOT-067,fcm,0.5<=U<0.9,0,0
+4,SNMOT-067,fcm,U>=0.9,2555,246
+4,SNMOT-067,fcm,highest 10% U of clip,256,98
+4,SNMOT-067,fcm,all,2555,246
+4,SNMOT-067,gmm,U<0.5,2555,169
+4,SNMOT-067,gmm,0.5<=U<0.9,0,0
+4,SNMOT-067,gmm,U>=0.9,0,0
+4,SNMOT-067,gmm,highest 10% U of clip,2555,169
+4,SNMOT-067,gmm,all,2555,169
+4,SNMOT-068,fcm,U<0.5,0,0
+4,SNMOT-068,fcm,0.5<=U<0.9,0,0
+4,SNMOT-068,fcm,U>=0.9,2364,188
+4,SNMOT-068,fcm,highest 10% U of clip,237,96
+4,SNMOT-068,fcm,all,2364,188
+4,SNMOT-068,gmm,U<0.5,2364,110
+4,SNMOT-068,gmm,0.5<=U<0.9,0,0
+4,SNMOT-068,gmm,U>=0.9,0,0
+4,SNMOT-068,gmm,highest 10% U of clip,2364,110
+4,SNMOT-068,gmm,all,2364,110
+4,SNMOT-069,fcm,U<0.5,0,0
+4,SNMOT-069,fcm,0.5<=U<0.9,0,0
+4,SNMOT-069,fcm,U>=0.9,2124,134
+4,SNMOT-069,fcm,highest 10% U of clip,213,78
+4,SNMOT-069,fcm,all,2124,134
+4,SNMOT-069,gmm,U<0.5,2124,50
+4,SNMOT-069,gmm,0.5<=U<0.9,0,0
+4,SNMOT-069,gmm,U>=0.9,0,0
+4,SNMOT-069,gmm,highest 10% U of clip,2124,50
+4,SNMOT-069,gmm,all,2124,50
+4,SNMOT-070,fcm,U<0.5,0,0
+4,SNMOT-070,fcm,0.5<=U<0.9,0,0
+4,SNMOT-070,fcm,U>=0.9,1923,172
+4,SNMOT-070,fcm,highest 10% U of clip,193,59
+4,SNMOT-070,fcm,all,1923,172
+4,SNMOT-070,gmm,U<0.5,1923,276
+4,SNMOT-070,gmm,0.5<=U<0.9,0,0
+4,SNMOT-070,gmm,U>=0.9,0,0
+4,SNMOT-070,gmm,highest 10% U of clip,1923,276
+4,SNMOT-070,gmm,all,1923,276
+4,SNMOT-071,fcm,U<0.5,0,0
+4,SNMOT-071,fcm,0.5<=U<0.9,0,0
+4,SNMOT-071,fcm,U>=0.9,2733,304
+4,SNMOT-071,fcm,highest 10% U of clip,274,106
+4,SNMOT-071,fcm,all,2733,304
+4,SNMOT-071,gmm,U<0.5,2733,501
+4,SNMOT-071,gmm,0.5<=U<0.9,0,0
+4,SNMOT-071,gmm,U>=0.9,0,0
+4,SNMOT-071,gmm,highest 10% U of clip,2733,501
+4,SNMOT-071,gmm,all,2733,501
+4,SNMOT-072,fcm,U<0.5,0,0
+4,SNMOT-072,fcm,0.5<=U<0.9,0,0
+4,SNMOT-072,fcm,U>=0.9,2298,192
+4,SNMOT-072,fcm,highest 10% U of clip,230,94
+4,SNMOT-072,fcm,all,2298,192
+4,SNMOT-072,gmm,U<0.5,2298,165
+4,SNMOT-072,gmm,0.5<=U<0.9,0,0
+4,SNMOT-072,gmm,U>=0.9,0,0
+4,SNMOT-072,gmm,highest 10% U of clip,2298,165
+4,SNMOT-072,gmm,all,2298,165
+4,SNMOT-073,fcm,U<0.5,0,0
+4,SNMOT-073,fcm,0.5<=U<0.9,0,0
+4,SNMOT-073,fcm,U>=0.9,2466,293
+4,SNMOT-073,fcm,highest 10% U of clip,247,88
+4,SNMOT-073,fcm,all,2466,293
+4,SNMOT-073,gmm,U<0.5,2466,168
+4,SNMOT-073,gmm,0.5<=U<0.9,0,0
+4,SNMOT-073,gmm,U>=0.9,0,0
+4,SNMOT-073,gmm,highest 10% U of clip,2466,168
+4,SNMOT-073,gmm,all,2466,168
+4,SNMOT-074,fcm,U<0.5,0,0
+4,SNMOT-074,fcm,0.5<=U<0.9,0,0
+4,SNMOT-074,fcm,U>=0.9,2721,291
+4,SNMOT-074,fcm,highest 10% U of clip,273,109
+4,SNMOT-074,fcm,all,2721,291
+4,SNMOT-074,gmm,U<0.5,2721,161
+4,SNMOT-074,gmm,0.5<=U<0.9,0,0
+4,SNMOT-074,gmm,U>=0.9,0,0
+4,SNMOT-074,gmm,highest 10% U of clip,2721,161
+4,SNMOT-074,gmm,all,2721,161
+4,SNMOT-075,fcm,U<0.5,0,0
+4,SNMOT-075,fcm,0.5<=U<0.9,0,0
+4,SNMOT-075,fcm,U>=0.9,2704,1229
+4,SNMOT-075,fcm,highest 10% U of clip,271,145
+4,SNMOT-075,fcm,all,2704,1229
+4,SNMOT-075,gmm,U<0.5,2704,305
+4,SNMOT-075,gmm,0.5<=U<0.9,0,0
+4,SNMOT-075,gmm,U>=0.9,0,0
+4,SNMOT-075,gmm,highest 10% U of clip,2704,305
+4,SNMOT-075,gmm,all,2704,305
+4,SNMOT-076,fcm,U<0.5,0,0
+4,SNMOT-076,fcm,0.5<=U<0.9,1697,26
+4,SNMOT-076,fcm,U>=0.9,1207,127
+4,SNMOT-076,fcm,highest 10% U of clip,291,78
+4,SNMOT-076,fcm,all,2904,153
+4,SNMOT-076,gmm,U<0.5,2904,144
+4,SNMOT-076,gmm,0.5<=U<0.9,0,0
+4,SNMOT-076,gmm,U>=0.9,0,0
+4,SNMOT-076,gmm,highest 10% U of clip,2904,144
+4,SNMOT-076,gmm,all,2904,144
+4,SNMOT-077,fcm,U<0.5,0,0
+4,SNMOT-077,fcm,0.5<=U<0.9,0,0
+4,SNMOT-077,fcm,U>=0.9,2497,348
+4,SNMOT-077,fcm,highest 10% U of clip,250,106
+4,SNMOT-077,fcm,all,2497,348
+4,SNMOT-077,gmm,U<0.5,2497,83
+4,SNMOT-077,gmm,0.5<=U<0.9,0,0
+4,SNMOT-077,gmm,U>=0.9,0,0
+4,SNMOT-077,gmm,highest 10% U of clip,2497,83
+4,SNMOT-077,gmm,all,2497,83
+6,SNMOT-097,fcm,U<0.5,0,0
+6,SNMOT-097,fcm,0.5<=U<0.9,0,0
+6,SNMOT-097,fcm,U>=0.9,2284,247
+6,SNMOT-097,fcm,highest 10% U of clip,229,95
+6,SNMOT-097,fcm,all,2284,247
+6,SNMOT-097,gmm,U<0.5,2284,105
+6,SNMOT-097,gmm,0.5<=U<0.9,0,0
+6,SNMOT-097,gmm,U>=0.9,0,0
+6,SNMOT-097,gmm,highest 10% U of clip,2284,105
+6,SNMOT-097,gmm,all,2284,105
+6,SNMOT-098,fcm,U<0.5,1,0
+6,SNMOT-098,fcm,0.5<=U<0.9,1242,29
+6,SNMOT-098,fcm,U>=0.9,349,145
+6,SNMOT-098,fcm,highest 10% U of clip,160,74
+6,SNMOT-098,fcm,all,1592,174
+6,SNMOT-098,gmm,U<0.5,1592,103
+6,SNMOT-098,gmm,0.5<=U<0.9,0,0
+6,SNMOT-098,gmm,U>=0.9,0,0
+6,SNMOT-098,gmm,highest 10% U of clip,1592,103
+6,SNMOT-098,gmm,all,1592,103
+6,SNMOT-099,fcm,U<0.5,0,0
+6,SNMOT-099,fcm,0.5<=U<0.9,0,0
+6,SNMOT-099,fcm,U>=0.9,1739,119
+6,SNMOT-099,fcm,highest 10% U of clip,174,65
+6,SNMOT-099,fcm,all,1739,119
+6,SNMOT-099,gmm,U<0.5,1739,63
+6,SNMOT-099,gmm,0.5<=U<0.9,0,0
+6,SNMOT-099,gmm,U>=0.9,0,0
+6,SNMOT-099,gmm,highest 10% U of clip,1739,63
+6,SNMOT-099,gmm,all,1739,63
+6,SNMOT-100,fcm,U<0.5,0,0
+6,SNMOT-100,fcm,0.5<=U<0.9,0,0
+6,SNMOT-100,fcm,U>=0.9,2284,278
+6,SNMOT-100,fcm,highest 10% U of clip,229,109
+6,SNMOT-100,fcm,all,2284,278
+6,SNMOT-100,gmm,U<0.5,2284,110
+6,SNMOT-100,gmm,0.5<=U<0.9,0,0
+6,SNMOT-100,gmm,U>=0.9,0,0
+6,SNMOT-100,gmm,highest 10% U of clip,2284,110
+6,SNMOT-100,gmm,all,2284,110
+6,SNMOT-101,fcm,U<0.5,0,0
+6,SNMOT-101,fcm,0.5<=U<0.9,1077,8
+6,SNMOT-101,fcm,U>=0.9,367,150
+6,SNMOT-101,fcm,highest 10% U of clip,145,75
+6,SNMOT-101,fcm,all,1444,158
+6,SNMOT-101,gmm,U<0.5,1444,87
+6,SNMOT-101,gmm,0.5<=U<0.9,0,0
+6,SNMOT-101,gmm,U>=0.9,0,0
+6,SNMOT-101,gmm,highest 10% U of clip,1444,87
+6,SNMOT-101,gmm,all,1444,87
+6,SNMOT-102,fcm,U<0.5,0,0
+6,SNMOT-102,fcm,0.5<=U<0.9,0,0
+6,SNMOT-102,fcm,U>=0.9,2189,164
+6,SNMOT-102,fcm,highest 10% U of clip,219,73
+6,SNMOT-102,fcm,all,2189,164
+6,SNMOT-102,gmm,U<0.5,2189,171
+6,SNMOT-102,gmm,0.5<=U<0.9,0,0
+6,SNMOT-102,gmm,U>=0.9,0,0
+6,SNMOT-102,gmm,highest 10% U of clip,2189,171
+6,SNMOT-102,gmm,all,2189,171
+6,SNMOT-103,fcm,U<0.5,0,0
+6,SNMOT-103,fcm,0.5<=U<0.9,0,0
+6,SNMOT-103,fcm,U>=0.9,2650,272
+6,SNMOT-103,fcm,highest 10% U of clip,265,121
+6,SNMOT-103,fcm,all,2650,272
+6,SNMOT-103,gmm,U<0.5,2650,154
+6,SNMOT-103,gmm,0.5<=U<0.9,0,0
+6,SNMOT-103,gmm,U>=0.9,0,0
+6,SNMOT-103,gmm,highest 10% U of clip,2650,154
+6,SNMOT-103,gmm,all,2650,154
+6,SNMOT-104,fcm,U<0.5,0,0
+6,SNMOT-104,fcm,0.5<=U<0.9,2014,56
+6,SNMOT-104,fcm,U>=0.9,641,239
+6,SNMOT-104,fcm,highest 10% U of clip,266,125
+6,SNMOT-104,fcm,all,2655,295
+6,SNMOT-104,gmm,U<0.5,2655,141
+6,SNMOT-104,gmm,0.5<=U<0.9,0,0
+6,SNMOT-104,gmm,U>=0.9,0,0
+6,SNMOT-104,gmm,highest 10% U of clip,2655,141
+6,SNMOT-104,gmm,all,2655,141
+6,SNMOT-105,fcm,U<0.5,0,0
+6,SNMOT-105,fcm,0.5<=U<0.9,0,0
+6,SNMOT-105,fcm,U>=0.9,2226,216
+6,SNMOT-105,fcm,highest 10% U of clip,223,93
+6,SNMOT-105,fcm,all,2226,216
+6,SNMOT-105,gmm,U<0.5,2226,86
+6,SNMOT-105,gmm,0.5<=U<0.9,0,0
+6,SNMOT-105,gmm,U>=0.9,0,0
+6,SNMOT-105,gmm,highest 10% U of clip,2226,86
+6,SNMOT-105,gmm,all,2226,86
+6,SNMOT-106,fcm,U<0.5,0,0
+6,SNMOT-106,fcm,0.5<=U<0.9,0,0
+6,SNMOT-106,fcm,U>=0.9,2166,348
+6,SNMOT-106,fcm,highest 10% U of clip,217,92
+6,SNMOT-106,fcm,all,2166,348
+6,SNMOT-106,gmm,U<0.5,2166,157
+6,SNMOT-106,gmm,0.5<=U<0.9,0,0
+6,SNMOT-106,gmm,U>=0.9,0,0
+6,SNMOT-106,gmm,highest 10% U of clip,2166,157
+6,SNMOT-106,gmm,all,2166,157
+6,SNMOT-107,fcm,U<0.5,0,0
+6,SNMOT-107,fcm,0.5<=U<0.9,0,0
+6,SNMOT-107,fcm,U>=0.9,1904,90
+6,SNMOT-107,fcm,highest 10% U of clip,191,48
+6,SNMOT-107,fcm,all,1904,90
+6,SNMOT-107,gmm,U<0.5,1904,146
+6,SNMOT-107,gmm,0.5<=U<0.9,0,0
+6,SNMOT-107,gmm,U>=0.9,0,0
+6,SNMOT-107,gmm,highest 10% U of clip,1904,146
+6,SNMOT-107,gmm,all,1904,146
+6,SNMOT-108,fcm,U<0.5,0,0
+6,SNMOT-108,fcm,0.5<=U<0.9,0,0
+6,SNMOT-108,fcm,U>=0.9,1888,121
+6,SNMOT-108,fcm,highest 10% U of clip,189,59
+6,SNMOT-108,fcm,all,1888,121
+6,SNMOT-108,gmm,U<0.5,1888,127
+6,SNMOT-108,gmm,0.5<=U<0.9,0,0
+6,SNMOT-108,gmm,U>=0.9,0,0
+6,SNMOT-108,gmm,highest 10% U of clip,1888,127
+6,SNMOT-108,gmm,all,1888,127
+6,SNMOT-109,fcm,U<0.5,0,0
+6,SNMOT-109,fcm,0.5<=U<0.9,0,0
+6,SNMOT-109,fcm,U>=0.9,2336,213
+6,SNMOT-109,fcm,highest 10% U of clip,234,99
+6,SNMOT-109,fcm,all,2336,213
+6,SNMOT-109,gmm,U<0.5,2336,120
+6,SNMOT-109,gmm,0.5<=U<0.9,0,0
+6,SNMOT-109,gmm,U>=0.9,0,0
+6,SNMOT-109,gmm,highest 10% U of clip,2336,120
+6,SNMOT-109,gmm,all,2336,120
+6,SNMOT-110,fcm,U<0.5,0,0
+6,SNMOT-110,fcm,0.5<=U<0.9,547,1
+6,SNMOT-110,fcm,U>=0.9,1737,265
+6,SNMOT-110,fcm,highest 10% U of clip,229,96
+6,SNMOT-110,fcm,all,2284,266
+6,SNMOT-110,gmm,U<0.5,2284,162
+6,SNMOT-110,gmm,0.5<=U<0.9,0,0
+6,SNMOT-110,gmm,U>=0.9,0,0
+6,SNMOT-110,gmm,highest 10% U of clip,2284,162
+6,SNMOT-110,gmm,all,2284,162
+6,SNMOT-111,fcm,U<0.5,0,0
+6,SNMOT-111,fcm,0.5<=U<0.9,1351,48
+6,SNMOT-111,fcm,U>=0.9,542,200
+6,SNMOT-111,fcm,highest 10% U of clip,190,84
+6,SNMOT-111,fcm,all,1893,248
+6,SNMOT-111,gmm,U<0.5,1893,154
+6,SNMOT-111,gmm,0.5<=U<0.9,0,0
+6,SNMOT-111,gmm,U>=0.9,0,0
+6,SNMOT-111,gmm,highest 10% U of clip,1893,154
+6,SNMOT-111,gmm,all,1893,154
+6,SNMOT-112,fcm,U<0.5,0,0
+6,SNMOT-112,fcm,0.5<=U<0.9,0,0
+6,SNMOT-112,fcm,U>=0.9,2043,156
+6,SNMOT-112,fcm,highest 10% U of clip,205,90
+6,SNMOT-112,fcm,all,2043,156
+6,SNMOT-112,gmm,U<0.5,2043,93
+6,SNMOT-112,gmm,0.5<=U<0.9,0,0
+6,SNMOT-112,gmm,U>=0.9,0,0
+6,SNMOT-112,gmm,highest 10% U of clip,2043,93
+6,SNMOT-112,gmm,all,2043,93
+6,SNMOT-113,fcm,U<0.5,99,0
+6,SNMOT-113,fcm,0.5<=U<0.9,2192,84
+6,SNMOT-113,fcm,U>=0.9,260,68
+6,SNMOT-113,fcm,highest 10% U of clip,256,68
+6,SNMOT-113,fcm,all,2551,152
+6,SNMOT-113,gmm,U<0.5,2551,171
+6,SNMOT-113,gmm,0.5<=U<0.9,0,0
+6,SNMOT-113,gmm,U>=0.9,0,0
+6,SNMOT-113,gmm,highest 10% U of clip,2551,171
+6,SNMOT-113,gmm,all,2551,171
+6,SNMOT-114,fcm,U<0.5,0,0
+6,SNMOT-114,fcm,0.5<=U<0.9,0,0
+6,SNMOT-114,fcm,U>=0.9,1566,163
+6,SNMOT-114,fcm,highest 10% U of clip,157,66
+6,SNMOT-114,fcm,all,1566,163
+6,SNMOT-114,gmm,U<0.5,1565,116
+6,SNMOT-114,gmm,0.5<=U<0.9,1,0
+6,SNMOT-114,gmm,U>=0.9,0,0
+6,SNMOT-114,gmm,highest 10% U of clip,1566,116
+6,SNMOT-114,gmm,all,1566,116
+6,SNMOT-115,fcm,U<0.5,0,0
+6,SNMOT-115,fcm,0.5<=U<0.9,0,0
+6,SNMOT-115,fcm,U>=0.9,2316,168
+6,SNMOT-115,fcm,highest 10% U of clip,232,82
+6,SNMOT-115,fcm,all,2316,168
+6,SNMOT-115,gmm,U<0.5,2316,113
+6,SNMOT-115,gmm,0.5<=U<0.9,0,0
+6,SNMOT-115,gmm,U>=0.9,0,0
+6,SNMOT-115,gmm,highest 10% U of clip,2316,113
+6,SNMOT-115,gmm,all,2316,113
+9,SNMOT-151,fcm,U<0.5,0,0
+9,SNMOT-151,fcm,0.5<=U<0.9,0,0
+9,SNMOT-151,fcm,U>=0.9,1759,252
+9,SNMOT-151,fcm,highest 10% U of clip,176,86
+9,SNMOT-151,fcm,all,1759,252
+9,SNMOT-151,gmm,U<0.5,1759,172
+9,SNMOT-151,gmm,0.5<=U<0.9,0,0
+9,SNMOT-151,gmm,U>=0.9,0,0
+9,SNMOT-151,gmm,highest 10% U of clip,1759,172
+9,SNMOT-151,gmm,all,1759,172
+9,SNMOT-152,fcm,U<0.5,0,0
+9,SNMOT-152,fcm,0.5<=U<0.9,2528,243
+9,SNMOT-152,fcm,U>=0.9,368,128
+9,SNMOT-152,fcm,highest 10% U of clip,290,109
+9,SNMOT-152,fcm,all,2896,371
+9,SNMOT-152,gmm,U<0.5,2896,338
+9,SNMOT-152,gmm,0.5<=U<0.9,0,0
+9,SNMOT-152,gmm,U>=0.9,0,0
+9,SNMOT-152,gmm,highest 10% U of clip,2896,338
+9,SNMOT-152,gmm,all,2896,338
+9,SNMOT-153,fcm,U<0.5,0,0
+9,SNMOT-153,fcm,0.5<=U<0.9,0,0
+9,SNMOT-153,fcm,U>=0.9,1631,151
+9,SNMOT-153,fcm,highest 10% U of clip,164,62
+9,SNMOT-153,fcm,all,1631,151
+9,SNMOT-153,gmm,U<0.5,1631,136
+9,SNMOT-153,gmm,0.5<=U<0.9,0,0
+9,SNMOT-153,gmm,U>=0.9,0,0
+9,SNMOT-153,gmm,highest 10% U of clip,1631,136
+9,SNMOT-153,gmm,all,1631,136
+9,SNMOT-154,fcm,U<0.5,0,0
+9,SNMOT-154,fcm,0.5<=U<0.9,0,0
+9,SNMOT-154,fcm,U>=0.9,2217,348
+9,SNMOT-154,fcm,highest 10% U of clip,222,103
+9,SNMOT-154,fcm,all,2217,348
+9,SNMOT-154,gmm,U<0.5,2217,275
+9,SNMOT-154,gmm,0.5<=U<0.9,0,0
+9,SNMOT-154,gmm,U>=0.9,0,0
+9,SNMOT-154,gmm,highest 10% U of clip,2217,275
+9,SNMOT-154,gmm,all,2217,275
+9,SNMOT-155,fcm,U<0.5,0,0
+9,SNMOT-155,fcm,0.5<=U<0.9,0,0
+9,SNMOT-155,fcm,U>=0.9,1834,207
+9,SNMOT-155,fcm,highest 10% U of clip,184,88
+9,SNMOT-155,fcm,all,1834,207
+9,SNMOT-155,gmm,U<0.5,1834,128
+9,SNMOT-155,gmm,0.5<=U<0.9,0,0
+9,SNMOT-155,gmm,U>=0.9,0,0
+9,SNMOT-155,gmm,highest 10% U of clip,1834,128
+9,SNMOT-155,gmm,all,1834,128
+9,SNMOT-156,fcm,U<0.5,0,0
+9,SNMOT-156,fcm,0.5<=U<0.9,0,0
+9,SNMOT-156,fcm,U>=0.9,2254,289
+9,SNMOT-156,fcm,highest 10% U of clip,226,107
+9,SNMOT-156,fcm,all,2254,289
+9,SNMOT-156,gmm,U<0.5,2254,280
+9,SNMOT-156,gmm,0.5<=U<0.9,0,0
+9,SNMOT-156,gmm,U>=0.9,0,0
+9,SNMOT-156,gmm,highest 10% U of clip,2254,280
+9,SNMOT-156,gmm,all,2254,280
+9,SNMOT-157,fcm,U<0.5,0,0
+9,SNMOT-157,fcm,0.5<=U<0.9,0,0
+9,SNMOT-157,fcm,U>=0.9,1729,246
+9,SNMOT-157,fcm,highest 10% U of clip,173,86
+9,SNMOT-157,fcm,all,1729,246
+9,SNMOT-157,gmm,U<0.5,1729,102
+9,SNMOT-157,gmm,0.5<=U<0.9,0,0
+9,SNMOT-157,gmm,U>=0.9,0,0
+9,SNMOT-157,gmm,highest 10% U of clip,1729,102
+9,SNMOT-157,gmm,all,1729,102
+9,SNMOT-158,fcm,U<0.5,0,0
+9,SNMOT-158,fcm,0.5<=U<0.9,0,0
+9,SNMOT-158,fcm,U>=0.9,1795,296
+9,SNMOT-158,fcm,highest 10% U of clip,180,81
+9,SNMOT-158,fcm,all,1795,296
+9,SNMOT-158,gmm,U<0.5,1795,234
+9,SNMOT-158,gmm,0.5<=U<0.9,0,0
+9,SNMOT-158,gmm,U>=0.9,0,0
+9,SNMOT-158,gmm,highest 10% U of clip,1795,234
+9,SNMOT-158,gmm,all,1795,234
+9,SNMOT-159,fcm,U<0.5,0,0
+9,SNMOT-159,fcm,0.5<=U<0.9,0,0
+9,SNMOT-159,fcm,U>=0.9,2059,253
+9,SNMOT-159,fcm,highest 10% U of clip,206,79
+9,SNMOT-159,fcm,all,2059,253
+9,SNMOT-159,gmm,U<0.5,2059,149
+9,SNMOT-159,gmm,0.5<=U<0.9,0,0
+9,SNMOT-159,gmm,U>=0.9,0,0
+9,SNMOT-159,gmm,highest 10% U of clip,2059,149
+9,SNMOT-159,gmm,all,2059,149
+9,SNMOT-160,fcm,U<0.5,0,0
+9,SNMOT-160,fcm,0.5<=U<0.9,0,0
+9,SNMOT-160,fcm,U>=0.9,1724,590
+9,SNMOT-160,fcm,highest 10% U of clip,173,79
+9,SNMOT-160,fcm,all,1724,590
+9,SNMOT-160,gmm,U<0.5,1724,515
+9,SNMOT-160,gmm,0.5<=U<0.9,0,0
+9,SNMOT-160,gmm,U>=0.9,0,0
+9,SNMOT-160,gmm,highest 10% U of clip,1724,515
+9,SNMOT-160,gmm,all,1724,515
+9,SNMOT-161,fcm,U<0.5,0,0
+9,SNMOT-161,fcm,0.5<=U<0.9,1382,33
+9,SNMOT-161,fcm,U>=0.9,419,122
+9,SNMOT-161,fcm,highest 10% U of clip,181,68
+9,SNMOT-161,fcm,all,1801,155
+9,SNMOT-161,gmm,U<0.5,1801,112
+9,SNMOT-161,gmm,0.5<=U<0.9,0,0
+9,SNMOT-161,gmm,U>=0.9,0,0
+9,SNMOT-161,gmm,highest 10% U of clip,1801,112
+9,SNMOT-161,gmm,all,1801,112
+9,SNMOT-162,fcm,U<0.5,0,0
+9,SNMOT-162,fcm,0.5<=U<0.9,0,0
+9,SNMOT-162,fcm,U>=0.9,2377,267
+9,SNMOT-162,fcm,highest 10% U of clip,238,109
+9,SNMOT-162,fcm,all,2377,267
+9,SNMOT-162,gmm,U<0.5,2376,197
+9,SNMOT-162,gmm,0.5<=U<0.9,1,0
+9,SNMOT-162,gmm,U>=0.9,0,0
+9,SNMOT-162,gmm,highest 10% U of clip,2377,197
+9,SNMOT-162,gmm,all,2377,197
+9,SNMOT-163,fcm,U<0.5,0,0
+9,SNMOT-163,fcm,0.5<=U<0.9,1133,46
+9,SNMOT-163,fcm,U>=0.9,620,180
+9,SNMOT-163,fcm,highest 10% U of clip,176,74
+9,SNMOT-163,fcm,all,1753,226
+9,SNMOT-163,gmm,U<0.5,1753,172
+9,SNMOT-163,gmm,0.5<=U<0.9,0,0
+9,SNMOT-163,gmm,U>=0.9,0,0
+9,SNMOT-163,gmm,highest 10% U of clip,1753,172
+9,SNMOT-163,gmm,all,1753,172
+9,SNMOT-164,fcm,U<0.5,0,0
+9,SNMOT-164,fcm,0.5<=U<0.9,0,0
+9,SNMOT-164,fcm,U>=0.9,2252,246
+9,SNMOT-164,fcm,highest 10% U of clip,226,83
+9,SNMOT-164,fcm,all,2252,246
+9,SNMOT-164,gmm,U<0.5,2252,227
+9,SNMOT-164,gmm,0.5<=U<0.9,0,0
+9,SNMOT-164,gmm,U>=0.9,0,0
+9,SNMOT-164,gmm,highest 10% U of clip,2252,227
+9,SNMOT-164,gmm,all,2252,227
+9,SNMOT-165,fcm,U<0.5,0,0
+9,SNMOT-165,fcm,0.5<=U<0.9,1056,9
+9,SNMOT-165,fcm,U>=0.9,936,227
+9,SNMOT-165,fcm,highest 10% U of clip,200,83
+9,SNMOT-165,fcm,all,1992,236
+9,SNMOT-165,gmm,U<0.5,1992,253
+9,SNMOT-165,gmm,0.5<=U<0.9,0,0
+9,SNMOT-165,gmm,U>=0.9,0,0
+9,SNMOT-165,gmm,highest 10% U of clip,1992,253
+9,SNMOT-165,gmm,all,1992,253
+9,SNMOT-166,fcm,U<0.5,0,0
+9,SNMOT-166,fcm,0.5<=U<0.9,1707,26
+9,SNMOT-166,fcm,U>=0.9,368,86
+9,SNMOT-166,fcm,highest 10% U of clip,208,58
+9,SNMOT-166,fcm,all,2075,112
+9,SNMOT-166,gmm,U<0.5,2075,43
+9,SNMOT-166,gmm,0.5<=U<0.9,0,0
+9,SNMOT-166,gmm,U>=0.9,0,0
+9,SNMOT-166,gmm,highest 10% U of clip,2075,43
+9,SNMOT-166,gmm,all,2075,43
+9,SNMOT-167,fcm,U<0.5,0,0
+9,SNMOT-167,fcm,0.5<=U<0.9,1785,61
+9,SNMOT-167,fcm,U>=0.9,445,140
+9,SNMOT-167,fcm,highest 10% U of clip,223,86
+9,SNMOT-167,fcm,all,2230,201
+9,SNMOT-167,gmm,U<0.5,2230,107
+9,SNMOT-167,gmm,0.5<=U<0.9,0,0
+9,SNMOT-167,gmm,U>=0.9,0,0
+9,SNMOT-167,gmm,highest 10% U of clip,2230,107
+9,SNMOT-167,gmm,all,2230,107
+9,SNMOT-168,fcm,U<0.5,0,0
+9,SNMOT-168,fcm,0.5<=U<0.9,0,0
+9,SNMOT-168,fcm,U>=0.9,2325,284
+9,SNMOT-168,fcm,highest 10% U of clip,233,125
+9,SNMOT-168,fcm,all,2325,284
+9,SNMOT-168,gmm,U<0.5,2325,97
+9,SNMOT-168,gmm,0.5<=U<0.9,0,0
+9,SNMOT-168,gmm,U>=0.9,0,0
+9,SNMOT-168,gmm,highest 10% U of clip,2325,97
+9,SNMOT-168,gmm,all,2325,97
+9,SNMOT-169,fcm,U<0.5,0,0
+9,SNMOT-169,fcm,0.5<=U<0.9,0,0
+9,SNMOT-169,fcm,U>=0.9,1991,244
+9,SNMOT-169,fcm,highest 10% U of clip,200,84
+9,SNMOT-169,fcm,all,1991,244
+9,SNMOT-169,gmm,U<0.5,1991,155
+9,SNMOT-169,gmm,0.5<=U<0.9,0,0
+9,SNMOT-169,gmm,U>=0.9,0,0
+9,SNMOT-169,gmm,highest 10% U of clip,1991,155
+9,SNMOT-169,gmm,all,1991,155
+9,SNMOT-170,fcm,U<0.5,0,0
+9,SNMOT-170,fcm,0.5<=U<0.9,0,0
+9,SNMOT-170,fcm,U>=0.9,2190,302
+9,SNMOT-170,fcm,highest 10% U of clip,219,84
+9,SNMOT-170,fcm,all,2190,302
+9,SNMOT-170,gmm,U<0.5,2190,246
+9,SNMOT-170,gmm,0.5<=U<0.9,0,0
+9,SNMOT-170,gmm,U>=0.9,0,0
+9,SNMOT-170,gmm,highest 10% U of clip,2190,246
+9,SNMOT-170,gmm,all,2190,246
