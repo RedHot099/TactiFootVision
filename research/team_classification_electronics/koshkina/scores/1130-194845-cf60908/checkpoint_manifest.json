@@ -1,0 +1,22 @@
+{
+  "git_head": "c7028a54a0d96576e3848a1cc312742f82dd72b7",
+  "koshkina_py_sha256": "9a3a8ca5ea0e76d68d2efd4c0fd9e1f7dc17c2fca298ec21e087e4502efcafef",
+  "checkpoints": {
+    "r02_seed0": {
+      "path": "/home/kuba/tactifoot-jobs/1130-194845-cf60908/out/checkpoints/contrastnn_r02_seed0.pt",
+      "sha256": "19a05fa984cd6bce989ec3d4bbc57e0b47f415d92ada2367a07e0a357c9336b1"
+    },
+    "r02_seed1": {
+      "path": "/home/kuba/tactifoot-jobs/1130-194845-cf60908/out/checkpoints/contrastnn_r02_seed1.pt",
+      "sha256": "54a5c2bd262b31565700f293a199208a3965d3690c34adb0b8af83cb5a66dd2f"
+    },
+    "r02_seed2": {
+      "path": "/home/kuba/tactifoot-jobs/1130-194845-cf60908/out/checkpoints/contrastnn_r02_seed2.pt",
+      "sha256": "17e052ab843a052fa62d12557849b38437ef7ba9dc663fceb17cd3e9b7e1614f"
+    },
+    "sam2_seed0": {
+      "path": "/home/kuba/tactifoot-jobs/1130-194845-cf60908/out/checkpoints/contrastnn_sam2_seed0.pt",
+      "sha256": "9e17c952ce247476f6424d4e22e2a9405ecc37fe4cd756f2f75e402cc86dfa93"
+    }
+  }
+}

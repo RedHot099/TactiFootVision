@@ -1,0 +1,117 @@
+{
+  "frozen_on": "2026-11-30",
+  "status": "post_review_additional_held_out_family",
+  "statement": "Fixed before any Koshkina et al. embedding, checkpoint, or accuracy score was computed on the SoccerNet-Tracking test matches (games 7, 8, 11). The nine original held-out comparisons H1..H9 in frozen_configurations.json remain unchanged; K1..K6 form a separate post-review Holm family. Existing VLM held-out scores on matches 7, 8, 11 were already known from the November 2026 revision.",
+  "reference": {
+    "paper": "Koshkina, Pidaparthy, Elder (CVPRW 2021), arXiv:2104.10068",
+    "upstream_repo": "https://github.com/mkoshkina/teamId",
+    "upstream_commit": "406f637674f819bda28851e385e25ad1929c202b",
+    "upstream_license": "CC BY-NC 3.0 (no upstream code copied; clean-room PyTorch 2.6 implementation)"
+  },
+  "approved_scope": {
+    "regimes": {
+      "r02": {
+        "crop": "center r=0.2 (identical to baseline CLIP+RGB and SigLIP+RGB)",
+        "train_seeds": [0, 1, 2],
+        "primary_train_seed": 0
+      },
+      "sam2": {
+        "crop": "CorrectedSam2Cropper (sam2.1_hiera_small, normalize_coords=True, fallback full box on mask failure)",
+        "train_seeds": [0],
+        "primary_train_seed": 0
+      }
+    },
+    "hockey_dev_sanity": true,
+    "dev_lomo_pilot": false
+  },
+  "split": {
+    "development": {
+      "name": "SoccerNet-Tracking train (in-sample for ContrastNN)",
+      "game_ids": [4, 6, 9],
+      "clips_total": 57,
+      "train_clips_per_match": {"4": 14, "6": 15, "9": 16},
+      "val_clips_per_match": {"4": 4, "6": 4, "9": 4},
+      "val_selection": "last 4 clips per match sorted by clip ID; used strictly for unsupervised triplet val_loss early stopping"
+    },
+    "held_out": {
+      "name": "SoccerNet-Tracking test (disjoint matches, out-of-sample)",
+      "game_ids": [7, 8, 11],
+      "clips_total": 49
+    }
+  },
+  "pipeline": {
+    "sampling": "frames 1, 6, ..., 746 of 750 (150 sampled frames per clip)",
+    "labels": "gameinfo.ini; players and goalkeepers kept; referees, ball and other roles dropped; GT team labels used only for evaluation",
+    "preprocess": "cv2.resize((64, 128), INTER_LINEAR) -> cv2.normalize(0, 255, NORM_MINMAX) -> BGR uint8 -> [0, 1] float32 CHW",
+    "hist8": "8 bins per channel (adaptive non-black min..max range, [0,0,0] excluded, L1-normalized per channel, 24 dims; empty mask -> zeros)",
+    "soft_weights": "fourth-power d^4 weights (p_i1 = d_i2^4 / (d_i1^4 + d_i2^4) with eps=1e-12) matching upstream dataloader.py, threshold > 0.9",
+    "pseudo_labeling": "per clip on original crops, KMeans(K=2, n_init=10), within-clip disjoint (anchor, positive) pairs without replacement + uniform negative with replacement; skip clip if min(|I_0|, |I_1|) < 2",
+    "augmentation_train": "on-the-fly independent horizontal flip p=0.5 per image + triplet-level grayscale p=0.5 (paper section 3.5)",
+    "augmentation_val": "deterministic (no flip, no grayscale, fixed triplets per stage)",
+    "architecture": "ContrastNN: Conv(3->16->32->64, 3x3, pad=1, LeakyReLU 0.1, MaxPool 2x2) + Linear(8192->2048->1024, LeakyReLU 0.1)",
+    "loss": "TripletMarginLoss(margin=1.0, p=2, eps=1e-6)",
+    "optimizer": "fresh Adam(lr=stage_lr) + StepLR(step_size=10, gamma=0.5) per stage",
+    "schedule": {
+      "stage1_epochs": 30,
+      "stage1_lr": 1e-4,
+      "stage2_lr": 1e-4,
+      "subsequent_stage_epochs": 10,
+      "post_stage_lr_gamma": 0.5,
+      "early_stopping_patience": 3,
+      "stage2_plus_early_stop_terminates": true,
+      "max_epochs": 500,
+      "batch_size": 100,
+      "checkpoint_rule": "restore best val_loss weights within each stage",
+      "collapse_guard": "stage 1 empty val raises error; stage >= 2 >50% skipped train clips or empty val aborts stage and retains previous best checkpoint"
+    }
+  },
+  "upstream_deviations": [
+    "Input boxes from SoccerNet GT (r=0.2 and SAM2 masks) instead of Mask R-CNN hockey detections",
+    "Input size (64, 128) per upstream code instead of paper typo 62x128",
+    "Soft-clustering weights d^4 per upstream dataloader.py (with 1e-12 epsilon) instead of paper Eq. (1) d^1 which keeps 0% of crops",
+    "50% triplet grayscale per paper section 3.5 instead of commented-out 0% in dataloader.py:121",
+    "Per-clip pseudo-labeling on original crops with on-the-fly flip instead of per-game pre-doubled list (avoids cross-clip permutation and self-flip pairs)",
+    "Match-stratified 12-clip deterministic validation set from the 3 dev matches instead of 2 separate val_games",
+    "Restore best val_loss checkpoint per stage instead of last-epoch weights",
+    "Lazy uint8 index Dataset and torch.no_grad() in validation, plus zero-histogram and degenerate-cluster guards"
+  ],
+  "clustering_and_inference": {
+    "full_clip_kmeans": "KMeans(n_clusters=2, n_init=10, random_state=seed) per clip; kmeans_seed in [0, 1, 2, 3, 4] on crop; track_crop, vote, mean at seed 0",
+    "goalkeeper_polarity": "gk_acc and outfield_acc computed on crop rows inheriting the clip-level optimal 2-way swap",
+    "nburn": {
+      "grid_sampled_frames": [1, 5, 10, 25, 50],
+      "tail_sampled_frames": "51..150 (last 100 sampled frames, raw frames 251..746)",
+      "feature_scaling": "none (strictly per-crop unstandardized features for all methods: zero tail-statistic leakage)",
+      "expansion_rule": "crop-count fallback only (<2 usable crops, capped at frame 50); no expansion on feature collapse (assign single cluster and log)",
+      "k5_eligibility": "strictly clips valid at nominal n_burn=1 (frame 1 >= 2 crops, non-empty tail) for both methods"
+    },
+    "common_crops_k6": "refit KMeans(K=2, n_init=10, random_state=0) on the analysis.common_crops() intersection for both baseline (r=0.2) and koshkina_cnn_sam2"
+  },
+  "statistics": {
+    "primary_seed_rule": "train_seed=0, kmeans_seed=0 for K1..K6; train_seed in [0, 1, 2] spread reported separately from kmeans_seed in [0, 1, 2, 3, 4] spread",
+    "difference": "a minus b, paired per clip, unweighted mean over paired clips",
+    "interval": "bootstrap of clips within match, 10000 resamples, percentile 95%, seed 0",
+    "test": "two-sided Wilcoxon signed-rank test",
+    "multiplicity": "Holm step-down over K1..K6 as a separate post-review family",
+    "match_clustering_caveat": "Bootstrap CIs and clip-level Wilcoxon are conditional on the 3 held-out matches (7, 8, 11); substantive conclusions rely on per-match consistency across games 7, 8, 11"
+  },
+  "comparisons": [
+    {"id": "K1", "kind": "full_clip", "a": "baseline", "a_unit": "crop", "b": "koshkina_cnn_r02", "b_unit": "crop"},
+    {"id": "K2", "kind": "full_clip", "a": "siglip_rgb", "a_unit": "crop", "b": "koshkina_cnn_r02", "b_unit": "crop"},
+    {"id": "K3", "kind": "full_clip", "a": "baseline", "a_unit": "mean", "b": "koshkina_cnn_r02", "b_unit": "mean"},
+    {"id": "K4", "kind": "full_clip", "a": "koshkina_cnn_r02", "a_unit": "crop", "b": "koshkina_hist8_r02", "b_unit": "crop"},
+    {"id": "K5", "kind": "nburn_nominal", "n_burn": 1, "a": "baseline", "b": "koshkina_cnn_r02"},
+    {"id": "K6", "kind": "full_clip", "a": "common_sam2_baseline", "a_unit": "crop", "b": "common_sam2_koshkina_cnn", "b_unit": "crop"}
+  ],
+  "descriptive_comparisons": [
+    {"id": "KD1", "kind": "full_clip", "a": "koshkina_cnn_sam2", "a_unit": "crop", "b": "sam2", "b_unit": "crop"},
+    {"id": "KD2", "kind": "full_clip", "a": "koshkina_cnn_sam2", "a_unit": "crop", "b": "koshkina_hist8_sam2", "b_unit": "crop"},
+    {"id": "KD3", "kind": "full_clip", "a": "koshkina_cnn_r02", "a_unit": "mean", "b": "koshkina_cnn_r02", "b_unit": "vote"},
+    {"id": "KD4", "kind": "full_clip", "a": "koshkina_cnn_sam2", "a_unit": "mean", "b": "koshkina_cnn_sam2", "b_unit": "vote"},
+    {"id": "KD5", "kind": "nburn_nominal", "n_burn": 1, "a": "siglip_rgb", "b": "koshkina_cnn_r02"},
+    {"id": "KD6", "kind": "nburn_nominal", "n_burn": 50, "a": "baseline", "b": "koshkina_cnn_r02"},
+    {"id": "KD7", "kind": "nburn_common_sam2", "n_burn": 1, "a": "common_sam2_baseline", "b": "common_sam2_koshkina_cnn"},
+    {"id": "KD8", "kind": "nburn_common_sam2", "n_burn": 50, "a": "common_sam2_baseline", "b": "common_sam2_koshkina_cnn"},
+    {"id": "KD9", "kind": "full_clip_seed_mean", "a": "baseline", "a_unit": "crop", "b": "koshkina_cnn_r02", "b_unit": "crop"}
+  ]
+}

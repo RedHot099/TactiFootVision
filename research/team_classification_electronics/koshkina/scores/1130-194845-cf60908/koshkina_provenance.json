@@ -1,0 +1,134 @@
+{
+  "stage": "all",
+  "git_head": "c7028a54a0d96576e3848a1cc312742f82dd72b7",
+  "tactifoot_git_head": "cf609080ca74b5994d1458ef1cb962e5fd2e9853",
+  "frozen_config_sha256": "e3c06affa50eed4d890fbf3f2ac4c8e596cf45d9c775c436c2863057744020cb",
+  "koshkina_py_sha256": "9a3a8ca5ea0e76d68d2efd4c0fd9e1f7dc17c2fca298ec21e087e4502efcafef",
+  "gate": {
+    "git_head": "c7028a54a0d96576e3848a1cc312742f82dd72b7",
+    "frozen_config_sha256": "e3c06affa50eed4d890fbf3f2ac4c8e596cf45d9c775c436c2863057744020cb",
+    "koshkina_py_sha256": "9a3a8ca5ea0e76d68d2efd4c0fd9e1f7dc17c2fca298ec21e087e4502efcafef",
+    "dev_manifest": {}
+  },
+  "upstream_commit": "406f637674f819bda28851e385e25ad1929c202b",
+  "env": {
+    "python": "3.12.12",
+    "packages": {
+      "numpy": "2.1.1",
+      "scipy": "1.16.2",
+      "scikit-learn": "1.5.2",
+      "pandas": "2.3.3",
+      "torch": "2.6.0",
+      "torchvision": "0.21.0",
+      "opencv-python": "4.12.0.88",
+      "pillow": "13.0.0"
+    },
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 4070 Ti SUPER"
+  },
+  "checkpoints": {
+    "r02_seed0": {
+      "path": "/home/kuba/tactifoot-jobs/1130-194845-cf60908/out/checkpoints/contrastnn_r02_seed0.pt",
+      "sha256": "19a05fa984cd6bce989ec3d4bbc57e0b47f415d92ada2367a07e0a357c9336b1"
+    },
+    "r02_seed1": {
+      "path": "/home/kuba/tactifoot-jobs/1130-194845-cf60908/out/checkpoints/contrastnn_r02_seed1.pt",
+      "sha256": "54a5c2bd262b31565700f293a199208a3965d3690c34adb0b8af83cb5a66dd2f"
+    },
+    "r02_seed2": {
+      "path": "/home/kuba/tactifoot-jobs/1130-194845-cf60908/out/checkpoints/contrastnn_r02_seed2.pt",
+      "sha256": "17e052ab843a052fa62d12557849b38437ef7ba9dc663fceb17cd3e9b7e1614f"
+    },
+    "sam2_seed0": {
+      "path": "/home/kuba/tactifoot-jobs/1130-194845-cf60908/out/checkpoints/contrastnn_sam2_seed0.pt",
+      "sha256": "9e17c952ce247476f6424d4e22e2a9405ecc37fe4cd756f2f75e402cc86dfa93"
+    }
+  },
+  "training_meta": {
+    "r02_seed0": {
+      "train_clips": 45,
+      "val_clips": 12,
+      "aborted_collapse": false,
+      "total_stages": 2,
+      "total_epochs_run": 17
+    },
+    "r02_seed1": {
+      "train_clips": 45,
+      "val_clips": 12,
+      "aborted_collapse": false,
+      "total_stages": 2,
+      "total_epochs_run": 26
+    },
+    "r02_seed2": {
+      "train_clips": 45,
+      "val_clips": 12,
+      "aborted_collapse": false,
+      "total_stages": 2,
+      "total_epochs_run": 19
+    },
+    "sam2_seed0": {
+      "train_clips": 45,
+      "val_clips": 12,
+      "aborted_collapse": false,
+      "total_stages": 2,
+      "total_epochs_run": 18
+    }
+  },
+  "hockey_dev_sanity": {
+    "ran": true,
+    "weights_path": "/home/kuba/projects/tactifoot_vision/models/koshkina_hockey/embedding.pth",
+    "weights_sha256": "6bf3521c31d7e86921f737fde5b407488b67b519a76ca4ac5cdc491d02a0c448",
+    "strict_state_dict_parity": true,
+    "koshkina_hockey_r02_dev_crop_acc": 0.8834581402632395,
+    "koshkina_hockey_sam2_dev_crop_acc": 0.9387882682328853
+  },
+  "parity_gaps_vs_per_clip_csv": {
+    "train_baseline_crop_max_abs_gap": 1.1102230246251565e-16,
+    "train_baseline_mean_max_abs_gap": 1.1102230246251565e-16,
+    "train_siglip_rgb_crop_max_abs_gap": 1.1102230246251565e-16,
+    "train_siglip_rgb_mean_max_abs_gap": 1.1102230246251565e-16,
+    "train_sam2_crop_max_abs_gap": 0.0,
+    "train_sam2_mean_max_abs_gap": 1.1102230246251565e-16,
+    "test_baseline_crop_max_abs_gap": 1.1102230246251565e-16,
+    "test_baseline_mean_max_abs_gap": 1.1102230246251565e-16,
+    "test_siglip_rgb_crop_max_abs_gap": 1.1102230246251565e-16,
+    "test_siglip_rgb_mean_max_abs_gap": 1.1102230246251565e-16,
+    "test_sam2_crop_max_abs_gap": 0.0,
+    "test_sam2_mean_max_abs_gap": 1.1102230246251565e-16
+  },
+  "common_crops_summary": {
+    "test": {
+      "crops_r02": 96365,
+      "crops_sam2": 96838,
+      "crops_common": 96365,
+      "dropped_r02": 0,
+      "dropped_sam2": 473,
+      "tracks_r02": 1038,
+      "tracks_sam2": 1038,
+      "tracks_common": 1038
+    },
+    "train": {
+      "crops_r02": 124464,
+      "crops_sam2": 125847,
+      "crops_common": 124464,
+      "dropped_r02": 0,
+      "dropped_sam2": 1383,
+      "tracks_r02": 1224,
+      "tracks_sam2": 1224,
+      "tracks_common": 1224
+    }
+  },
+  "timings_s": {
+    "export_r02_train_s": 0.0033351989986840636,
+    "export_sam2_train_s": 0.5520803569816053,
+    "hist8_train_s": 14.030746689008083,
+    "train_r02_seed0_s": 120.62325267499546,
+    "train_r02_seed1_s": 183.5256291969854,
+    "train_r02_seed2_s": 136.758495527989,
+    "train_sam2_seed0_s": 160.42795942400699,
+    "export_r02_test_s": 42.73008059701533,
+    "export_sam2_test_s": 956.4931414249877,
+    "hist8_test_s": 12.19577232300071,
+    "total_wall_s": 1925.7595728609886
+  }
+}
